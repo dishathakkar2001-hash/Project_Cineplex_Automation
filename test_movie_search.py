@@ -67,4 +67,10 @@ def test_search_movie_by_title(driver, wait, home, movie_title):
 
     matching_links = wait.until(movie_results_appeared)
 
+    # Assertion 1: Make sure search results are actually displayed on screen
+    all_results = [r for r in driver.find_elements(*MOVIE_LINKS) if r.is_displayed()]
+    assert len(all_results) > 0, f"No results were displayed for search: '{movie_title}'"
+
+    # Assertion 2: Make sure at least one result contains our searched movie title
+    assert len(matching_links) > 0, f"No result found matching '{movie_title}'"
 
