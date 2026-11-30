@@ -80,6 +80,9 @@ def test_search_movie_by_title(driver, wait, home, movie_title):
     # Step 5: Wait for movie details page to load
     wait.until(EC.url_contains("/movie/"))
 
+    # Assertion 3: Verify the browser navigated to a movie details URL (contains '/movie/')
+    assert "/movie/" in driver.current_url, f"Expected URL to contain '/movie/', but was {driver.current_url}"
+
     # Step 6: Scroll down slightly so the title, full movie details, and synopsis are all visible
     driver.execute_script("window.scrollBy(0, 250);")
     time.sleep(2)
@@ -87,7 +90,9 @@ def test_search_movie_by_title(driver, wait, home, movie_title):
     # Step 7: Validate the movie name on the details page
     heading_element = wait.until(EC.visibility_of_element_located(PAGE_HEADING))
     heading_text = heading_element.text.lower()
-    
+
+    # Assertion 4: Validate that the heading contains the searched movie title
+    assert movie_title.lower() in heading_text, f"Expected '{movie_title}' in heading, but found '{heading_text}'"
 
     # Step 8: Take a screenshot of the movie details page for project execution evidence
     os.makedirs("screenshots", exist_ok=True)
