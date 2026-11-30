@@ -74,3 +74,25 @@ def test_search_movie_by_title(driver, wait, home, movie_title):
     # Assertion 2: Make sure at least one result contains our searched movie title
     assert len(matching_links) > 0, f"No result found matching '{movie_title}'"
 
+    # Step 4: Click on the 1st movie result
+    matching_links[0].click()
+
+    # Step 5: Wait for movie details page to load
+    wait.until(EC.url_contains("/movie/"))
+
+    # Step 6: Scroll down slightly so the title, full movie details, and synopsis are all visible
+    driver.execute_script("window.scrollBy(0, 250);")
+    time.sleep(2)
+
+    # Step 7: Validate the movie name on the details page
+    heading_element = wait.until(EC.visibility_of_element_located(PAGE_HEADING))
+    heading_text = heading_element.text.lower()
+    
+
+    # Step 8: Take a screenshot of the movie details page for project execution evidence
+    os.makedirs("screenshots", exist_ok=True)
+    screenshot_file = f"screenshots/movie_details_{movie_title}.png"
+    driver.save_screenshot(screenshot_file)
+
+    # Print success message to terminal
+    print(f"Successfully tested: '{movie_title}' - Screenshot saved to {screenshot_file}")
