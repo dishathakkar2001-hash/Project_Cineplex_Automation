@@ -20,3 +20,19 @@ SUBMIT_BUTTON = (By.XPATH, "//button[@type='submit' and contains(., 'Submit')]")
 ERROR_MESSAGE = (By.XPATH, "//*[contains(text(), 'Sorry, please fill in the required field(s).')]")
 
 EXPECTED_ERROR = "Sorry, please fill in the required field(s)."
+
+def test_meetings_inquiry_empty_submit_shows_required_error(driver, wait, home):
+    
+    # Step 1: Open Cineplex home page (handled by 'home' fixture)
+    # Step 2: Click 'Menu' in the navigation header
+    menu_btn = wait.until(EC.element_to_be_clickable(MENU_BUTTON))
+    driver.execute_script("arguments[0].click();", menu_btn)
+
+    # Step 3: Select 'Parties & Groups' from the menu drawer
+    try:
+        parties_link = wait.until(EC.element_to_be_clickable(PARTIES_AND_GROUPS_LINK))
+    except Exception:
+        # Fallback in case menu drawer animation needed a second trigger
+        driver.execute_script("arguments[0].click();", menu_btn)
+        parties_link = wait.until(EC.element_to_be_clickable(PARTIES_AND_GROUPS_LINK))
+    driver.execute_script("arguments[0].click();", parties_link)
