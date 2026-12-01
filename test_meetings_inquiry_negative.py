@@ -32,7 +32,7 @@ def test_meetings_inquiry_empty_submit_shows_required_error(driver, wait, home):
     try:
         parties_link = wait.until(EC.element_to_be_clickable(PARTIES_AND_GROUPS_LINK))
     except Exception:
-        # Fallback in case menu drawer animation needed a second trigger
+        
         driver.execute_script("arguments[0].click();", menu_btn)
         parties_link = wait.until(EC.element_to_be_clickable(PARTIES_AND_GROUPS_LINK))
     driver.execute_script("arguments[0].click();", parties_link)
@@ -53,12 +53,21 @@ def test_meetings_inquiry_empty_submit_shows_required_error(driver, wait, home):
     time.sleep(1)
     driver.execute_script("arguments[0].click();", inquire_btn)
 
+    # Assertion 1: Verify we landed on the inquiry form page
+    wait.until(EC.url_contains("/parties-and-groups/inquiry-form"))
+    assert "/parties-and-groups/inquiry-form" in driver.current_url, (
+        f"Expected inquiry form URL, but was: {driver.current_url}"
+    )
 
-     # Step 6: Scroll down to the bottom of the form and click 'Submit' with empty fields
+    # Step 6: Scroll down to the bottom of the form and click 'Submit' with empty fields
     submit_btn = wait.until(EC.presence_of_element_located(SUBMIT_BUTTON))
     driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", submit_btn)
     time.sleep(1)
 
+    # Assertion 2: Verify the Submit button is visible on the screen
+    assert submit_btn.is_displayed(), "Submit button was not visible on the inquiry form"
+
+    driver.execute_script("arguments[0].click();", submit_btn)  
 
     # Step 7: Page scrolls up automatically on validation; scroll back down to the submit button
     time.sleep(1)
