@@ -52,3 +52,16 @@ def test_meetings_inquiry_empty_submit_shows_required_error(driver, wait, home):
     driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", inquire_btn)
     time.sleep(1)
     driver.execute_script("arguments[0].click();", inquire_btn)
+
+
+     # Step 6: Scroll down to the bottom of the form and click 'Submit' with empty fields
+    submit_btn = wait.until(EC.presence_of_element_located(SUBMIT_BUTTON))
+    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", submit_btn)
+    time.sleep(1)
+
+
+    # Step 7: Page scrolls up automatically on validation; scroll back down to the submit button
+    time.sleep(1)
+    error_elem = wait.until(EC.presence_of_element_located(ERROR_MESSAGE))
+    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", error_elem)
+    time.sleep(1)
