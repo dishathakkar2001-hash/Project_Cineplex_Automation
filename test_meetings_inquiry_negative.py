@@ -78,6 +78,10 @@ def test_meetings_inquiry_empty_submit_shows_required_error(driver, wait, home):
     # Step 8: Validate the error: "Sorry, please fill in the required field(s)."
     actual_text = error_elem.text.strip()
     
+    # Assertion 4: Verify the error message text matches the expected required field warning
+    assert EXPECTED_ERROR in actual_text, (
+        f"Expected error '{EXPECTED_ERROR}', but found '{actual_text}'"
+    )
 
     # Step 9: Capture a screenshot for test execution evidence
     os.makedirs("screenshots", exist_ok=True)
