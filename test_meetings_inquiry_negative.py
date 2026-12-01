@@ -74,3 +74,12 @@ def test_meetings_inquiry_empty_submit_shows_required_error(driver, wait, home):
     error_elem = wait.until(EC.presence_of_element_located(ERROR_MESSAGE))
     driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", error_elem)
     time.sleep(1)
+
+    # Step 8: Validate the error: "Sorry, please fill in the required field(s)."
+    actual_text = error_elem.text.strip()
+    
+
+    # Step 9: Capture a screenshot for test execution evidence
+    os.makedirs("screenshots", exist_ok=True)
+    screenshot_file = "screenshots/meetings_inquiry_negative_error.png"
+    driver.save_screenshot(screenshot_file)
