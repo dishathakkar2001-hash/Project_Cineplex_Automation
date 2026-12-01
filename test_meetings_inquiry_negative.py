@@ -36,3 +36,19 @@ def test_meetings_inquiry_empty_submit_shows_required_error(driver, wait, home):
         driver.execute_script("arguments[0].click();", menu_btn)
         parties_link = wait.until(EC.element_to_be_clickable(PARTIES_AND_GROUPS_LINK))
     driver.execute_script("arguments[0].click();", parties_link)
+
+    # Step 4: Click on 'Meetings'
+    wait.until(EC.url_contains("/parties-and-groups"))
+    meetings_link = wait.until(EC.presence_of_element_located(MEETINGS_CARD))
+    
+    # AI-assisted: Scrolled element into view and used javascript click to avoid overlay interception
+    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", meetings_link)
+    time.sleep(1)
+    driver.execute_script("arguments[0].click();", meetings_link)
+
+    # Step 5: Click on the 'Inquire now' button
+    wait.until(EC.url_contains("/parties-and-groups/meetings"))
+    inquire_btn = wait.until(EC.presence_of_element_located(INQUIRE_NOW_BUTTON))
+    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", inquire_btn)
+    time.sleep(1)
+    driver.execute_script("arguments[0].click();", inquire_btn)
